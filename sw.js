@@ -1,4 +1,4 @@
-const version="2a6ca4356267418d";
+const version="a4ba4e1ee7494715";
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -32,7 +32,8 @@ const sizes={
   "fonts/nunito7.woff": 45612,
   "inc-3.css": 22855,
   "inc-3.js": 22015,
-  "index.html": 1308,
+  "inc-4.js": 22438,
+  "index.html": 17196,
   "kersttocht/Bronnen.txt": 3450,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
