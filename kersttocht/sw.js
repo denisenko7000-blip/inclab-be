@@ -1,4 +1,4 @@
-const version="708fbb6086fa11e6";
+const version="f3e41f3e1c330eb9";
 const sizes={
   "Bronnen.txt": 3450,
   "Draaiboek-en.pdf": 64546,
@@ -44,7 +44,7 @@ const sizes={
   "geluid-28.mp3": 146328,
   "geluid-29.mp3": 728545,
   "geluid-30.mp3": 97244,
-  "index.html": 9475,
+  "index.html": 15428,
   "kerst-180.png": 10197,
   "kerst-192.png": 10948,
   "kerst-512.png": 30508,

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#104739">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kersttocht">
-<meta name="description" content="Samen op kersttocht met IncLab. Tien haltes met versjes, geluiden en materialen voor begeleiders.">
+<meta name="description" content="Samen op kersttocht met IncLab. Tien haltes met versjes, geluiden en materialen voor begeleiders. Zonder registratie of advertentietrackers.">
 <title>Samen op kersttocht · IncLab</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="kerst-192.png">
@@ -103,4 +103,49 @@ body:has(#teacherCard[open]){overflow:hidden}
  <form method="dialog"><button class="primary">Begrepen</button></form>
 </dialog>
 <dialog id="clear" aria-labelledby="clear-title"><h2 id="clear-title">Opnieuw beginnen?</h2><p>Je verwijdert alle vinkjes uit de lijst op dit toestel.</p><form method="dialog" class="actions"><button value="nee" class="secondary">Annuleren</button><button value="ja" class="primary">Vinkjes wissen</button></form></dialog>
+<style>
+#incNotice,#incPrivacy{font:normal 16px/1.5 system-ui,sans-serif;color:#15483e;background:#ebf6f0;padding:14px max(5%,calc((100% - 1040px)/2));text-align:left}
+#incNotice[hidden]{display:none}
+#incNotice p{margin:4px 0 8px;color:inherit;font:inherit}
+#incNotice button,#incPrivacy button{font:inherit;font-weight:650;cursor:pointer;background:transparent;color:inherit;border:0;text-decoration:underline;padding:8px 12px;min-height:44px;width:auto;box-shadow:none}
+#incNotice #incAck{background:#155344;color:white;border-radius:22px;text-decoration:none;padding-inline:22px}
+#incPrivacy{text-align:center;background:transparent;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#incNotice a{color:inherit;text-decoration:underline}
+@media print{#incNotice,#incPrivacy{display:none!important}}
+</style>
+<aside id="incNotice" hidden aria-labelledby="incCaption">
+<strong id="incCaption"></strong><p id="incSummary"></p>
+<div id="incMore" hidden><p id="incData"></p><p id="incHost"></p><a href="mailto:info@inclab.be">info@inclab.be</a></div>
+<button type="button" id="incAck"></button>
+<button type="button" id="incToggle" aria-controls="incMore" aria-expanded="false"></button>
+</aside>
+<div id="incPrivacy"><button type="button" id="incOpen" aria-controls="incNotice"></button><span id="incProtocol"></span></div>
+<script>
+(()=>{
+const copy={
+nl:['Cookies en privacy','IncLab gebruikt geen advertentie- of analysecookies. Je browser onthoudt je taal en keuzes en bewaart bestanden voor offline gebruik.','Begrepen','Meer informatie','Minder informatie','Je instellingen, favorieten, aangevinkte materialen en het sluiten van deze melding worden lokaal opgeslagen. Anderen met hetzelfde browserprofiel kunnen je keuzes zien. Wis de sitegegevens in je browser om deze gegevens en de offline bestanden te verwijderen.','De webhost kan technische cookies gebruiken en verzoeken met je IP-adres registreren. HTTPS versleutelt het verkeer tussen je browser en de website.','Zonder registratie of advertentietrackers.'],
+ru:['Cookies и конфиденциальность','IncLab не использует рекламные и аналитические cookies. Браузер запоминает язык и ваши настройки и сохраняет файлы для работы без интернета.','Понятно','Подробнее','Свернуть','Браузер хранит на устройстве настройки, избранное, отметки в списках материалов и отметку о закрытии этого уведомления. Ваш выбор виден другим пользователям того же профиля браузера. Чтобы удалить настройки и офлайн-файлы, очистите данные сайта в браузере.','Хостинг может использовать технические cookies и записывать запросы с IP-адресом. HTTPS шифрует данные при передаче между браузером и сайтом.','Без регистрации и рекламных трекеров.'],
+en:['Cookies and privacy','IncLab uses no advertising or analytics cookies. Your browser remembers your language and preferences and saves files for offline use.','Got it','Learn more','Show less','Settings, favourites, material checklists and the dismissal of this notice are stored on this device. Others using the same browser profile can see your choices. Clear site data in your browser to remove these details and offline files.','The host may use technical cookies and log requests with your IP address. HTTPS encrypts data in transit between your browser and the site.','No sign-up or advertising trackers.'],
+fr:['Cookies et confidentialité','IncLab n’utilise aucun cookie publicitaire ou de mesure d’audience. Votre navigateur mémorise votre langue et vos préférences et conserve des fichiers pour une utilisation hors ligne.','Compris','En savoir plus','Réduire','Vos réglages, vos favoris, les cases cochées et la fermeture de cet avis sont enregistrés sur cet appareil. Les personnes utilisant le même profil de navigateur peuvent voir vos choix. Effacez les données du site dans votre navigateur pour supprimer ces informations et les fichiers hors ligne.','L’hébergeur peut utiliser des cookies techniques et enregistrer les requêtes avec votre adresse IP. HTTPS chiffre les échanges entre le navigateur et le site.','Sans inscription ni traceurs publicitaires.']
+};
+const el=id=>document.getElementById('inc'+id),panel=el('Notice'),more=el('More'),key='inclab.notice.v1',meta=document.querySelector('meta[name=description]');
+let back=false;
+document.body.prepend(panel);
+function update(){
+ const lang=document.documentElement.lang.split('-')[0],s=copy[lang]||copy.nl;
+ for(const [id,i] of Object.entries({Caption:0,Open:0,Summary:1,Ack:2,Toggle:more.hidden?3:4,Data:5,Host:6}))el(id).textContent=s[i];
+ el('Toggle').setAttribute('aria-expanded',String(!more.hidden));
+ el('Protocol').textContent=location.protocol==='https:'&&window.isSecureContext?' · HTTPS':'';
+ const base=meta.content.replace(/\s+$/,'');
+ if(!base.endsWith(s[7]))meta.content=(location.pathname.includes('/kersttocht/')?document.title:base)+' '+s[7];
+}
+el('Toggle').onclick=()=>{more.hidden=!more.hidden;update()};
+el('Ack').onclick=()=>{try{localStorage.setItem(key,'seen')}catch{}panel.hidden=true;if(back)el('Open').focus()};
+el('Open').onclick=()=>{back=true;panel.hidden=more.hidden=false;update();el('Ack').focus();panel.scrollIntoView()};
+document.addEventListener('DOMContentLoaded',()=>{
+ update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ try{panel.hidden=localStorage.getItem(key)==='seen'}catch{panel.hidden=false}
+});
+})();
+</script>
 </body></html>
