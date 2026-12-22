@@ -1,4 +1,4 @@
-const version="b70fab91a86b099b";
+const version="eb1234d2d4c9edbf";
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -34,6 +34,7 @@ const sizes={
   "inc-3.js": 22015,
   "inc-4.js": 22438,
   "inc-5.js": 125874,
+  "inc-6.js": 125947,
   "index.html": 20613,
   "kersttocht/Bronnen.txt": 3450,
   "kersttocht/geluid-01.mp3": 56885,
