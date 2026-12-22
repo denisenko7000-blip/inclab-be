@@ -1,0 +1,13 @@
+{
+  "id":"./",
+  "name":"Samen op kersttocht · IncLab",
+  "short_name":"Kersttocht",
+  "description":"Een multisensorische kersttocht met tien haltes, versjes, geluiden en materiaal voor begeleiders.",
+  "lang":"nl-BE", "dir":"ltr", "display":"standalone", "scope":"./", "start_url":"./",
+  "theme_color":"#104739", "background_color":"#f7f6f0",
+  "icons":[
+    {"src":"kerst-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"kerst-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"kerst-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

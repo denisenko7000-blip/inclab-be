@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104739">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kersttocht">
+<meta name="description" content="Samen op kersttocht met IncLab. Tien haltes met versjes, geluiden en materialen voor begeleiders.">
+<title>Samen op kersttocht · IncLab</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="kerst-192.png">
+<link rel="apple-touch-icon" href="kerst-180.png">
+<link rel="stylesheet" href="stijl-3.css">
+<script defer src="tocht-3.js"></script>
+<script defer src="app-3.js"></script>
+</head>
+<body>
+<a href="#inhoud" class="skip">Ga naar de inhoud</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="route" viewBox="0 0 24 24"><path d="M5 18H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h4"/><circle cx="4.5" cy="18" r="2.5"/><path d="M15 5a3.5 3.5 0 1 1 7 0c0 2-3.5 5.3-3.5 5.3S15 7 15 5Z"/><circle cx="18.5" cy="5" r=".45"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+<symbol id="checklist" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="4" rx="1.5" fill="var(--item-bg,white)"/><path d="m8 13 3 3 5-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2Zm0 0v15"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v8H6zM18 11.6h.1"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M8 17V5l13-3v12M8 9l13-3"/><ellipse cx="5" cy="18.5" rx="3.3" ry="2.4" fill="currentColor"/><ellipse cx="18" cy="15.5" rx="3.3" ry="2.4" fill="currentColor"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a4.8 4.8 0 1 1-.7-9.5A7 7 0 0 1 19 9a4.6 4.6 0 0 1-.3 9Z"/><path d="m8.5 12.5 2.4 2.4 4.5-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" stroke="none" fill="currentColor"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke-width="2"/></symbol>
+<symbol id="eyes" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="document" viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 4h7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</defs></svg>
+<header>
+ <div class="wrap header">
+  <div class="brand"><a id="library-home" href="../#feestdagen">IncLab</a><img src="kerst-192.png" width="46" height="46" alt=""><h1>Samen op kersttocht</h1></div>
+  <label class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Taal"><option lang="nl" value="nl">Nederlands</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="ru" value="ru">Русский</option></select></label>
+  <nav id="tabs" aria-label="Onderdelen"></nav>
+ </div>
+</header>
+<section class="mix" aria-label="Geluidsbediening">
+ <div class="wrap player">
+  <button class="chorus" data-track="0" aria-pressed="false"><svg aria-hidden="true"><use href="#music"/></svg><span>Samen op kersttocht</span><svg class="state" aria-hidden="true"><use href="#play"/></svg></button>
+  <div class="volume"><label for="slider"><svg aria-hidden="true"><use href="#volume"/></svg><span>Volume</span></label><input id="slider" type="range" min="0" max="100" step="1" value="20"><span id="level" aria-hidden="true">20%</span></div>
+  <button class="stop" id="silence"><svg aria-hidden="true"><use href="#stop"/></svg>Stop alle geluiden</button>
+ </div>
+ <div class="sr" id="a11y" role="status"></div><div id="audio-error" role="alert"></div>
+</section>
+<noscript>Schakel JavaScript in om de tocht te starten.</noscript>
+<main id="inhoud" class="wrap" tabindex="-1"></main>
+<footer class="wrap"><button id="install"><svg aria-hidden="true"><use href="#download"/></svg>App installeren</button><span id="offline" role="status">Offline laden…</span><button id="retry" hidden>Opnieuw laden</button></footer>
+<dialog id="info" aria-labelledby="info-title">
+ <form method="dialog"><button class="close" aria-label="Sluiten">×</button></form>
+ <h2 id="info-title">App installeren</h2>
+ <p><b>Android</b><br>Open deze pagina in Chrome. Tik op ⋮, kies ‘Installeren en snelkoppeling maken’ of ‘Toevoegen aan startscherm’ en tik op ‘Installeren’.</p>
+ <p><b>iPhone of iPad</b><br>Open deze pagina in Safari. Tik op ‘Deel’ en daarna op ‘Zet op beginscherm’. Schakel ‘Open als webapp’ in als die optie verschijnt. Tik op ‘Voeg toe’.</p>
+ <p>Open de app via het nieuwe symbool met internetverbinding en wacht tot je ‘Offline beschikbaar’ ziet. Alles staat dan op dit toestel, ook de pdf’s.</p>
+ <form method="dialog"><button class="primary">Begrepen</button></form>
+</dialog>
+<dialog id="clear" aria-labelledby="clear-title"><h2 id="clear-title">Opnieuw beginnen?</h2><p>Je verwijdert alle vinkjes uit de lijst op dit toestel.</p><form method="dialog" class="actions"><button value="nee" class="secondary">Annuleren</button><button value="ja" class="primary">Vinkjes wissen</button></form></dialog>
+</body></html>
