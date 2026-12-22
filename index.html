@@ -11,7 +11,7 @@
 <link rel="preload" href="art/read.webp" as="image">
 <link rel="preload" href="fonts/fraunces7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inc-3.css">
-<script defer src="words-3.js"></script><script defer src="stories-3.js"></script><script defer src="kersttocht/tocht-3.js"></script><script defer src="inc-4.js"></script>
+<script defer src="words-3.js"></script><script defer src="stories-3.js"></script><script defer src="kersttocht/tocht-3.js"></script><script defer src="inc-5.js"></script>
 <style>
 .welcome{font-size:1.16rem;line-height:1.6;padding-bottom:38px;overflow-wrap:anywhere}
 .welcome header{display:grid;grid-template-columns:1.12fr 1fr;gap:3%;align-items:center;padding:clamp(22px,4vw,55px) 0}
@@ -30,7 +30,47 @@
 .welcome a:not(.primary){text-decoration:underline;text-underline-offset:.2em;color:var(--green);font-weight:bold}
 .welcome .links{display:flex;align-items:center;gap:1em;flex-wrap:wrap;font-size:1rem}
 @media(max-width:740px){.welcome header{display:flex;flex-direction:column;gap:20px}.welcome img{object-fit:contain;max-height:215px}.welcome{font-size:1.08rem}}
-</style></head>
+</style><style>
+button.teacherButton{display:inline-flex;align-items:center;justify-content:center;gap:.52rem;border:1px solid #80ac9f;color:var(--green);background:#e5f4ed;padding:.7rem 1rem;border-radius:26px;min-height:46px;font-weight:700;line-height:1.28;font-size:1rem;overflow-wrap:anywhere;max-width:100%}
+button.teacherButton:hover{background:#d4ede1}
+.teacherButton svg,.teacherBar svg{flex-shrink:0;width:21px;height:21px}
+.reader .trail{flex-wrap:wrap;gap:8px 14px}
+.reader .trail b{margin-right:auto;min-width:0;text-align:left}
+.reader .teacherButton{font-size:.96rem}
+.inside>.teacherButton{margin:0 0 16px}
+#teacherCard{padding:0;border:0;width:min(94vw,630px);max-width:94vw;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border-radius:24px;line-height:1.5;overflow-wrap:anywhere}
+body:has(#teacherCard[open]){overflow:hidden}
+.teacherBar,.teacherBar>span,.teacherButtons{display:flex;align-items:center;gap:10px}
+.teacherBar{position:sticky;top:0;z-index:2;justify-content:space-between;padding:10px clamp(16px,4vw,27px);background:var(--paper);border-bottom:1px solid #bfd9ce;font-size:1rem;color:var(--green);font-weight:bold}
+.teacherBar button{background:white;border:1px solid #bad2c9;border-radius:100%;width:44px;height:44px;min-height:44px;font:1.65rem/1 Arial,sans-serif;flex:none}
+.teacherBody{padding:20px clamp(16px,4vw,28px) 25px}
+.teacherBody h2{font:700 clamp(1.5rem,5vw,2rem)/1.2 var(--serif);margin:0}
+.teachBlock{margin-top:17px}
+.teachBlock h3{margin:0 0 4px;color:var(--green);font:700 1.06rem/1.35 Nunito,Arial,sans-serif}
+.teachBlock p,.teachBlock li{font-size:1.04rem;line-height:1.47;margin:0;color:var(--ink)}
+.teachBlock ol{margin:6px 0 0;padding-left:1.25rem}
+.teachBlock li+li{margin-top:9px}
+.teachBlock li b{font-size:.94rem;color:var(--green);margin-right:.25rem;display:inline-block}
+.teachFocus,.teachObserve{padding:14px 16px;border-radius:14px;background:#fff0d4}
+.teachObserve{background:#e5f4ed}
+.teacherButtons{margin-top:21px;justify-content:space-between;flex-wrap:wrap}
+.teacherButtons button{padding:10px 16px;border-radius:25px;border:1px solid var(--green);min-height:46px;font-size:1rem;color:var(--green)}
+.teacherButtons [data-teach-close]{color:white;background:var(--green)}
+.strong .teacherButton,.strong .teachFocus,.strong .teachObserve{border:2px solid currentColor}
+.teacherPaper{display:none}
+@media(max-width:600px){.reader .trail b{flex:1 1 43%}.reader .trail button.teacherButton{flex:1 0 100%;min-height:44px;padding:.45rem}.inside>.teacherButton{width:100%}}
+@media print{
+ button.teacherButton,.teacherButtons,.teacherBar button,#teacherCard{display:none!important}
+ body.teacherPrinting> *:not(.teacherPaper){display:none!important}
+ body.teacherPrinting,body.teacherPrinting:has(#teacherCard[open]){display:block!important;overflow:visible!important;margin:0;padding:0;min-height:0}
+ .teacherPaper{display:block!important}.teacherPaper .teacherBar{position:static;padding:0 0 7pt}
+ .teacherPaper .teacherBody{padding:9pt 0}.teacherPaper .teachBlock{margin-top:10pt;break-inside:avoid}
+ .teacherPaper .teachBlock p,.teacherPaper .teachBlock li{font-size:11.5pt}
+}
+.reader .passage h1{font-size:clamp(1.48rem,2.4vw,2.05rem);line-height:1.36;letter-spacing:-.02em;text-wrap:pretty}
+@media(max-width:600px){.reader .passage h1{font-size:clamp(1.22rem,5.2vw,1.58rem)}}
+</style>
+</head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Naar de inhoud</a>
 <header id="top"></header>
