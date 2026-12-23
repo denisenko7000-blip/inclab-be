@@ -11,7 +11,7 @@
 <link rel="preload" href="art/read.webp" as="image">
 <link rel="preload" href="fonts/fraunces7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inc-3.css">
-<script defer src="words-3.js"></script><script defer src="stories-3.js"></script><script defer src="kersttocht/tocht-3.js"></script><script defer src="inc-11.js"></script>
+<script defer src="inc-12.js"></script>
 <style>
 .welcome{font-size:1.16rem;line-height:1.6;padding-bottom:38px;overflow-wrap:anywhere}
 .welcome header{display:grid;grid-template-columns:1.12fr 1fr;gap:3%;align-items:center;padding:clamp(22px,4vw,55px) 0}
@@ -81,11 +81,20 @@ body:has(#teacherCard[open]){overflow:hidden}
 .topbar nav{flex-wrap:wrap;justify-content:center;column-gap:clamp(10px,2vw,24px)}
 @media(max-width:620px){.topbar nav{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.topbar nav>*{justify-content:center;min-height:40px}}
 @media print{.soundBank{display:none!important}}
+</style><style>
+.learn{--tint:#dcebed;--tone:#245368;--ic:#326880;--accent:#245368}
+.studyArt{background:var(--sky,#d8edea);border-radius:24px;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;color:#153a39;text-align:center}
+.art20{--sky:#ffe5cb}.art21{--sky:#f7eac5}.art22{--sky:#e4e6f8}.art23{--sky:#d4edf9}
+.studyArt span{font-size:clamp(4rem,7vw,6rem);line-height:1.15}.studyArt strong{font:700 1.65rem/1.26 var(--serif);overflow-wrap:anywhere;max-width:100%}
+.cover .studyArt{height:100%;min-height:0;border-radius:0;padding:4px}.cover .studyArt span{font-size:clamp(2rem,6vw,5.3rem)}
+.studyPlan{padding:1.35rem 0}.studyPlan p{margin:1rem 0}.studyPlan>div{display:grid;grid-template-columns:5em 1fr;padding:.65rem 0;border-top:1px solid var(--line)}
+.refresh12{font-size:.92rem;text-decoration:underline}.end .studyArt{max-width:260px;margin:0 auto 24px}
+@media(max-width:760px){.passage .studyArt,.feature .studyArt{min-height:0;flex-direction:row;padding:14px}.passage .studyArt span,.feature .studyArt span{font-size:2.4rem}.studyArt strong{font-size:1.25rem}}
 </style></head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Naar de inhoud</a>
 <header id="top"></header>
-<main id="main" tabindex="-1"><noscript>Schakel JavaScript in om de verhalen te openen. Please enable JavaScript.</noscript></main>
+<main id="main" tabindex="-1"><section class="wrap inner"><h1>IncLab · 12</h1><p>Belevingsverhalen · Sensory stories · Histoires sensorielles · Сенсорные истории</p><p><a class="second" href="?v=12">Vernieuwen · Refresh · Actualiser · Обновить</a></p><p><a class="second" id="backup12" href="https://denisenko7000-blip.github.io/inclab-be/?v=12">Reserveversie · Backup · Site de secours · Резервный сайт</a></p><noscript>Schakel JavaScript in · Enable JavaScript · Activez JavaScript · Включите JavaScript</noscript></section><script>if(location.hostname.endsWith('github.io'))document.getElementById('backup12').href='https://inclab.be/?v=12'</script></main>
 <footer></footer>
 <dialog id="panel" aria-labelledby="modalHeading"></dialog>
 <div id="live" role="status" class="sr"></div>

@@ -1,4 +1,4 @@
-const version="d9e9b7c2c5c82005";
+const version="1bf1e011d6f13ab7";
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -31,13 +31,14 @@ const sizes={
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
   "inc-11.js": 198747,
+  "inc-12.js": 424105,
   "inc-3.css": 22855,
   "inc-3.js": 22015,
   "inc-4.js": 22438,
   "inc-5.js": 125874,
   "inc-6.js": 125947,
   "inc-7.js": 159912,
-  "index.html": 41186,
+  "index.html": 42775,
   "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
@@ -112,7 +113,7 @@ self.addEventListener('message',e=>{
 });
 async function navigate(request,f){
  try{
-   const fromNetwork=await fetch(request);
+   const fromNetwork=await fetch(request,{cache:'no-store'});
    if(fromNetwork.ok||fromNetwork.type==='opaqueredirect')return fromNetwork;
  }catch{}
  const cached=await (await caches.open(name)).match(url(f));
