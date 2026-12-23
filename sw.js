@@ -1,4 +1,5 @@
-const version="1bf1e011d6f13ab7";
+const version="ff9969710f9c9c0c";
+const release=13;
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -30,15 +31,9 @@ const sizes={
   "fonts/lora.woff": 56380,
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
-  "inc-11.js": 198747,
-  "inc-12.js": 424105,
+  "inc-13.js": 428276,
   "inc-3.css": 22855,
-  "inc-3.js": 22015,
-  "inc-4.js": 22438,
-  "inc-5.js": 125874,
-  "inc-6.js": 125947,
-  "inc-7.js": 159912,
-  "index.html": 42775,
+  "index.html": 42817,
   "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
@@ -76,9 +71,7 @@ const sizes={
   "kersttocht/refrein.mp3": 538688,
   "kersttocht/tocht-3.js": 68801,
   "manifest.webmanifest": 304,
-  "mark.svg": 541,
-  "stories-3.js": 58751,
-  "words-3.js": 15376
+  "mark.svg": 541
 };
 const prefix='inclab-main-',name=prefix+version;
 const base=self.registration.scope;
@@ -88,10 +81,11 @@ async function fill(){
  const cache=await caches.open(name),todo=names.slice();
  async function one(){
   while(todo.length){
-   const f=todo.shift(), r=await fetch(f==='index.html'?base:url(f),{cache:'reload'});
+   const f=todo.shift(), r=await fetch(f==='index.html'?base+'?incOffline='+release:url(f),{cache:'no-store'});
    if(!r.ok||r.status!==200)throw Error(f);
    const length=(await r.clone().arrayBuffer()).byteLength;
-   if(!length||(f.endsWith('.mp3')&&length!==sizes[f]))throw Error(f);
+   if(!length||((f.endsWith('.js')||f.endsWith('.mp3'))&&length!==sizes[f]))throw Error(f);
+   if(f==='index.html'&&!(await r.clone().text()).includes('name="inclab-release" content="'+release+'"'))throw Error(f);
    await cache.put(url(f),r);
   }
  }
@@ -104,11 +98,11 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='controle')e.waitUntil((async()=>{
+ if(e.data==='controle'||e.data==='inclab-release')e.waitUntil((async()=>{
   const keys=new Set((await (await caches.open(name)).keys()).map(q=>q.url));
   let ok=names.every(f=>keys.has(url(f)));
   if(!ok){try{await fill();ok=true}catch{}}
-  e.ports[0].postMessage(ok);
+  e.ports[0].postMessage(e.data==='controle'?ok:ok&&release);
  })());
 });
 async function navigate(request,f){
@@ -143,6 +137,7 @@ self.addEventListener('fetch',e=>{
  const q=e.request;
  if(q.method!=='GET'||!q.url.startsWith(base))return;
  const f=q.url.slice(base.length).split('?')[0]||'index.html';
+ if(f==='version.json')return;
  if(q.mode==='navigate'&&f==='index.html')e.respondWith(navigate(q,f));
  else if(names.includes(f))e.respondWith(serve(q,f));
 });
