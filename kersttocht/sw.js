@@ -1,4 +1,5 @@
-const version="6b3e56cc0f2c5d17";
+const version="e54f49a2bc7bd9c4";
+const release=13;
 const sizes={
   "Bronnen.txt": 3666,
   "Draaiboek-en.pdf": 64546,
@@ -11,9 +12,7 @@ const sizes={
   "Haltekaarten.pdf": 81328,
   "OFL-fraunces.txt": 4391,
   "OFL-nunito.txt": 4385,
-  "app-11.js": 24371,
-  "app-3.js": 14757,
-  "app-5.js": 22641,
+  "app-13.js": 28075,
   "fraunces7.woff2": 21436,
   "geluid-01.mp3": 56885,
   "geluid-02.mp3": 95337,
@@ -48,7 +47,7 @@ const sizes={
   "geluid-31.mp3": 126946,
   "geluid-32.mp3": 126946,
   "geluid-33.mp3": 126946,
-  "index.html": 15429,
+  "index.html": 15471,
   "kerst-180.png": 10197,
   "kerst-192.png": 10948,
   "kerst-512.png": 30508,
@@ -69,10 +68,11 @@ async function fill(){
  const cache=await caches.open(name),todo=names.slice();
  async function one(){
   while(todo.length){
-   const f=todo.shift(), r=await fetch(f==='index.html'?base:url(f),{cache:'reload'});
+   const f=todo.shift(), r=await fetch(f==='index.html'?base+'?incOffline='+release:url(f),{cache:'no-store'});
    if(!r.ok||r.status!==200)throw Error(f);
    const length=(await r.clone().arrayBuffer()).byteLength;
-   if(!length||(f.endsWith('.mp3')&&length!==sizes[f]))throw Error(f);
+   if(!length||((f.endsWith('.js')||f.endsWith('.mp3'))&&length!==sizes[f]))throw Error(f);
+   if(f==='index.html'&&!(await r.clone().text()).includes('name="inclab-release" content="'+release+'"'))throw Error(f);
    await cache.put(url(f),r);
   }
  }
@@ -85,16 +85,16 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{
- if(e.data==='controle')e.waitUntil((async()=>{
+ if(e.data==='controle'||e.data==='inclab-release')e.waitUntil((async()=>{
   const keys=new Set((await (await caches.open(name)).keys()).map(q=>q.url));
   let ok=names.every(f=>keys.has(url(f)));
   if(!ok){try{await fill();ok=true}catch{}}
-  e.ports[0].postMessage(ok);
+  e.ports[0].postMessage(e.data==='controle'?ok:ok&&release);
  })());
 });
 async function navigate(request,f){
  try{
-   const fromNetwork=await fetch(request);
+   const fromNetwork=await fetch(request,{cache:'no-store'});
    if(fromNetwork.ok||fromNetwork.type==='opaqueredirect')return fromNetwork;
  }catch{}
  const cached=await (await caches.open(name)).match(url(f));
@@ -124,6 +124,7 @@ self.addEventListener('fetch',e=>{
  const q=e.request;
  if(q.method!=='GET'||!q.url.startsWith(base))return;
  const f=q.url.slice(base.length).split('?')[0]||'index.html';
+ if(f==='version.json')return;
  if(q.mode==='navigate'&&f==='index.html')e.respondWith(navigate(q,f));
  else if(names.includes(f))e.respondWith(serve(q,f));
 });
