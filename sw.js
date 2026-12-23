@@ -1,5 +1,5 @@
-const version="ff9969710f9c9c0c";
-const release=13;
+const version="90daf6a0df7490ec";
+const release=14;
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -31,9 +31,9 @@ const sizes={
   "fonts/lora.woff": 56380,
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
-  "inc-13.js": 428276,
+  "inc-14.js": 428933,
   "inc-3.css": 22855,
-  "index.html": 42817,
+  "index.html": 44112,
   "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
@@ -71,7 +71,8 @@ const sizes={
   "kersttocht/refrein.mp3": 538688,
   "kersttocht/tocht-3.js": 68801,
   "manifest.webmanifest": 304,
-  "mark.svg": 541
+  "mark.svg": 541,
+  "professional.html": 27440
 };
 const prefix='inclab-main-',name=prefix+version;
 const base=self.registration.scope;
@@ -81,11 +82,11 @@ async function fill(){
  const cache=await caches.open(name),todo=names.slice();
  async function one(){
   while(todo.length){
-   const f=todo.shift(), r=await fetch(f==='index.html'?base+'?incOffline='+release:url(f),{cache:'no-store'});
+   const f=todo.shift(), r=await fetch(f==='index.html'?base+'?incOffline='+release:f==='professional.html'?url(f)+'?incOffline='+release:url(f),{cache:'no-store'});
    if(!r.ok||r.status!==200)throw Error(f);
    const length=(await r.clone().arrayBuffer()).byteLength;
    if(!length||((f.endsWith('.js')||f.endsWith('.mp3'))&&length!==sizes[f]))throw Error(f);
-   if(f==='index.html'&&!(await r.clone().text()).includes('name="inclab-release" content="'+release+'"'))throw Error(f);
+   if(f.endsWith('.html')&&!(await r.clone().text()).includes('name="inclab-release" content="'+release+'"'))throw Error(f);
    await cache.put(url(f),r);
   }
  }
@@ -138,6 +139,6 @@ self.addEventListener('fetch',e=>{
  if(q.method!=='GET'||!q.url.startsWith(base))return;
  const f=q.url.slice(base.length).split('?')[0]||'index.html';
  if(f==='version.json')return;
- if(q.mode==='navigate'&&f==='index.html')e.respondWith(navigate(q,f));
+ if(q.mode==='navigate'&&(f==='index.html'||f==='professional.html'))e.respondWith(navigate(q,f));
  else if(names.includes(f))e.respondWith(serve(q,f));
 });
