@@ -1,4 +1,4 @@
-const version="138d6d6f12add713";
+const version="d9e9b7c2c5c82005";
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -30,14 +30,15 @@ const sizes={
   "fonts/lora.woff": 56380,
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
+  "inc-11.js": 198747,
   "inc-3.css": 22855,
   "inc-3.js": 22015,
   "inc-4.js": 22438,
   "inc-5.js": 125874,
   "inc-6.js": 125947,
   "inc-7.js": 159912,
-  "index.html": 40039,
-  "kersttocht/Bronnen.txt": 3450,
+  "index.html": 41186,
+  "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
   "kersttocht/geluid-03.mp3": 132954,
@@ -68,6 +69,9 @@ const sizes={
   "kersttocht/geluid-28.mp3": 146328,
   "kersttocht/geluid-29.mp3": 728545,
   "kersttocht/geluid-30.mp3": 97244,
+  "kersttocht/geluid-31.mp3": 126946,
+  "kersttocht/geluid-32.mp3": 126946,
+  "kersttocht/geluid-33.mp3": 126946,
   "kersttocht/refrein.mp3": 538688,
   "kersttocht/tocht-3.js": 68801,
   "manifest.webmanifest": 304,
