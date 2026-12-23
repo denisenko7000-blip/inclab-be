@@ -69,3 +69,8 @@ Fraunces en Nunito, SIL Open Font License 1.1. Zie OFL-fraunces.txt en OFL-nunit
 
 30  Treinrit · IncLab
 De luisterstappen gebruiken uitsluitend veldopnames uit de lijst hierboven. De muziek en de extra treinrit op het klankbord staan los van de luisterstappen.
+
+IncLab · Drie klankscènes op basis van bovenstaande CC0-opnames (montage, fades en volumebalans).
+31 Vogels tussen de bladeren · 12 + 11
+32 Voetstappen en sleebellen · 05 + 09
+33 De klok bij de haard · 27 + 28

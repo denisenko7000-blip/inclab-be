@@ -1,6 +1,6 @@
-const version="f3e41f3e1c330eb9";
+const version="6b3e56cc0f2c5d17";
 const sizes={
-  "Bronnen.txt": 3450,
+  "Bronnen.txt": 3666,
   "Draaiboek-en.pdf": 64546,
   "Draaiboek-fr.pdf": 67129,
   "Draaiboek-ru.pdf": 77283,
@@ -11,6 +11,7 @@ const sizes={
   "Haltekaarten.pdf": 81328,
   "OFL-fraunces.txt": 4391,
   "OFL-nunito.txt": 4385,
+  "app-11.js": 24371,
   "app-3.js": 14757,
   "app-5.js": 22641,
   "fraunces7.woff2": 21436,
@@ -44,7 +45,10 @@ const sizes={
   "geluid-28.mp3": 146328,
   "geluid-29.mp3": 728545,
   "geluid-30.mp3": 97244,
-  "index.html": 15428,
+  "geluid-31.mp3": 126946,
+  "geluid-32.mp3": 126946,
+  "geluid-33.mp3": 126946,
+  "index.html": 15429,
   "kerst-180.png": 10197,
   "kerst-192.png": 10948,
   "kerst-512.png": 30508,
