@@ -1,5 +1,5 @@
-const version="0a6a850497bfd79d";
-const release=15;
+const version="07d9ba0168983332";
+const release=16;
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -22,6 +22,7 @@ const sizes={
   "art/icon192.png": 5765,
   "art/icon512.png": 20015,
   "art/read.webp": 267250,
+  "family-book.webp": 616210,
   "fonts/OFL-caveat.txt": 4385,
   "fonts/OFL-fraunces.txt": 4391,
   "fonts/OFL-lora.txt": 4423,
@@ -31,9 +32,9 @@ const sizes={
   "fonts/lora.woff": 56380,
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
-  "inc-15.js": 516766,
+  "inc-16.js": 696007,
   "inc-3.css": 22855,
-  "index.html": 51699,
+  "index.html": 55791,
   "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,

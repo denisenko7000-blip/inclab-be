@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="inclab-release" content="15">
+<meta name="inclab-release" content="16">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdfa">
 <title>Belevingsverhalen voor kinderen met een meervoudige beperking · IncLab</title>
@@ -20,7 +20,7 @@
 <link rel="preload" href="art/read.webp" as="image">
 <link rel="preload" href="fonts/fraunces7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inc-3.css">
-<script defer src="inc-15.js"></script>
+<script defer src="inc-16.js"></script>
 <style>
 .welcome{font-size:1.16rem;line-height:1.6;padding-bottom:38px;overflow-wrap:anywhere}
 .welcome header{display:grid;grid-template-columns:1.12fr 1fr;gap:3%;align-items:center;padding:clamp(22px,4vw,55px) 0}
@@ -107,11 +107,70 @@ body:has(#teacherCard[open]){overflow:hidden}
 html:lang(de) :is(main,footer,dialog) :is(h1,h2,h3,b,strong,p,summary,button,a,label,li,blockquote){hyphens:auto;overflow-wrap:anywhere}
 html:lang(de) .topbar nav>*{hyphens:auto}
 html:lang(de) .welcome .links a{max-width:100%}
+</style><style>
+.family{--tint:#fff0d3;--ic:#9e4f20}
+.familiesLink{background:#ffedc8;color:#633f19}
+.familyArt{width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background-color:#f7ecdb;position:relative}
+.familyArt:before{content:"";position:absolute;inset:-1.35%;background-image:url("family-book.webp");background-repeat:no-repeat;background-size:300% 400%;background-position:var(--artX) var(--artY)}
+.card.family .cover{aspect-ratio:4/3}
+.cover .familyArt{border-radius:0}
+.end .familyArt{max-width:230px;margin:0 auto 18px}
+.familyJumps{margin:18px auto 28px}
+.familyJumps ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.familyJumps a{justify-content:flex-start;background:#fff;border:1px solid var(--line);display:flex;gap:12px;padding:8px 12px;border-radius:16px;min-height:54px;color:var(--ink);height:100%;line-height:1.28}
+.familyJumps a:hover{background:var(--pale)}
+.familyJumps b{border-radius:50%;width:32px;height:32px;flex-shrink:0;display:grid;place-items:center;background:var(--pale);color:var(--green)}
+.familyJumps span,.family .trail,.family .instructions,.family .tag,.family .part{overflow-wrap:anywhere;min-width:0}
+.family .passage .tag{font-weight:800;background:var(--tint);color:var(--ink);text-transform:none;letter-spacing:normal;font-size:1.18rem;line-height:1.3}
+.family .passage h1{font-size:clamp(1.48rem,3vw,2.52rem);overflow-wrap:anywhere}
+.family .instructions{align-items:center}
+.family .instructions .doTogether{font-weight:800;font-size:1.16rem;margin:10px 0}
+.family .familyMute{margin:8px 0;min-height:44px}
+.family .trail{display:flex;flex-wrap:wrap}
+.family.reader .trail{gap:7px 12px}
+.family.reader .trail>*,.family .feature>*{min-width:0;max-width:100%}
+.family .letter p{margin:10px 0}
+.family .actions a,.family .actions button,.family .trail>*{white-space:normal;overflow-wrap:anywhere}
+.family .jump{flex-shrink:0}
+.strong .familyJumps a,.strong .family .tag,.strong .family .familyMute{border:2px solid currentColor}
+@media(max-width:620px){
+.familyJumps ol{grid-template-columns:1fr}
+.family .passage .familyArt{width:110px;margin:0 auto}
+.family.reader .passage{display:block}
+.family .passage .tag{display:inline-flex;font-size:1rem;margin-top:8px}
+.family .passage h1{font-size:1.53rem}
+.family.reader .trail b{order:-1;flex-basis:100%}
+.family.reader .trail .teacherButton,.family.reader .trail button,.family.reader .trail a{font-size:.92rem;padding:6px;min-height:44px}
+}
+@media print{.familyJumps,.familyMute,.familyArt{display:none!important}.family .overview .part{break-inside:avoid}}
+@media(max-width:800px){
+body.reading:has(main .reader.family) #top nav{display:none}
+.family.reader .trail{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-bottom:8px}
+.family.reader .trail :is(.teacherButton,.familyMute){margin:0;width:100%;flex-basis:auto;padding:6px 9px}
+.family.reader .trail a{grid-column:2;grid-row:1;min-height:44px}
+.family.reader .trail b{grid-column:1;grid-row:1;text-align:left}
+.family.reader .trail .teacherButton{grid-column:1;grid-row:2}
+.family.reader .trail .familyMute{grid-column:2;grid-row:2;max-width:38vw}
+.family.reader .passage{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px;align-items:start}
+.family.reader .passage>div:last-child{display:contents}
+.family.reader .passage .familyArt{grid-column:2;grid-row:1;width:78px;border-radius:12px}
+.family.reader .passage .tag{grid-column:1;grid-row:1;align-self:center;justify-self:start;margin:0;font-size:1.04rem;max-width:100%;padding:6px 10px}
+.family.reader .passage h1{grid-row:2;grid-column:1/-1;width:100%;margin:0}
+.family.reader .instructions{display:block}
+.family.reader .instructions :is(button,.requisite){margin-top:12px;width:100%}
+.family.reader .instructions .doTogether{font-size:1.08rem;line-height:1.42}
+.family.reader .instructions .wait{line-height:1.36}
+.family.reader .progress>div{justify-content:flex-start;max-width:100%}
+}
+@media(min-width:621px) and (max-width:800px){
+.family.reader .trail b{order:initial}
+}
+
 </style></head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Naar de inhoud</a>
 <header id="top"></header>
-<main id="main" tabindex="-1"><section class="wrap inner"><h1>IncLab · Belevingsverhalen</h1><p>Lees samen, luister naar geluiden en ontdek alledaagse voorwerpen. Voor kinderen met een meervoudige beperking, hun familie en begeleiders.</p><p><a class="second" href="professional.html">Voor professionals</a> · <a class="second" href="kersttocht/">Samen op kersttocht</a></p><p>Belevingsverhalen · Sensory stories · Histoires sensorielles · Сенсорные истории · Sinnesgeschichten</p><p><a class="second" href="?v=15">Vernieuwen · Refresh · Actualiser · Обновить · Aktualisieren</a></p><p><a class="second" id="backup12" href="https://denisenko7000-blip.github.io/inclab-be/?v=15">Reserveversie · Backup · Site de secours · Резервный сайт · Ersatzseite</a></p><noscript>Schakel JavaScript in · Enable JavaScript · Activez JavaScript · Включите JavaScript · JavaScript aktivieren</noscript></section><script>if(location.hostname.endsWith('github.io'))document.getElementById('backup12').href='https://inclab.be/?v=15'</script></main>
+<main id="main" tabindex="-1"><section class="wrap inner"><h1>IncLab · Belevingsverhalen</h1><p>Lees samen, luister naar geluiden en ontdek alledaagse voorwerpen. Voor kinderen met een meervoudige beperking, hun familie en begeleiders.</p><p><a class="second" href="professional.html">Voor professionals</a> · <a class="second" href="kersttocht/">Samen op kersttocht</a></p><p>Belevingsverhalen · Sensory stories · Histoires sensorielles · Сенсорные истории · Sinnesgeschichten</p><p><a class="second" href="?v=16">Vernieuwen · Refresh · Actualiser · Обновить · Aktualisieren</a></p><p><a class="second" id="backup12" href="https://denisenko7000-blip.github.io/inclab-be/?v=16">Reserveversie · Backup · Site de secours · Резервный сайт · Ersatzseite</a></p><noscript>Schakel JavaScript in · Enable JavaScript · Activez JavaScript · Включите JavaScript · JavaScript aktivieren</noscript></section><script>if(location.hostname.endsWith('github.io'))document.getElementById('backup12').href='https://inclab.be/?v=16'</script></main>
 <footer></footer>
 <dialog id="panel" aria-labelledby="modalHeading"></dialog>
 <div id="live" role="status" class="sr"></div>
