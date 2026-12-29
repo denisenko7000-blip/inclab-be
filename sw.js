@@ -1,5 +1,5 @@
-const version="90daf6a0df7490ec";
-const release=14;
+const version="0a6a850497bfd79d";
+const release=15;
 const sizes={
   "art/1.webp": 101524,
   "art/10.webp": 83024,
@@ -31,9 +31,9 @@ const sizes={
   "fonts/lora.woff": 56380,
   "fonts/nunito4.woff": 46084,
   "fonts/nunito7.woff": 45612,
-  "inc-14.js": 428933,
+  "inc-15.js": 516766,
   "inc-3.css": 22855,
-  "index.html": 44112,
+  "index.html": 51699,
   "kersttocht/Bronnen.txt": 3666,
   "kersttocht/geluid-01.mp3": 56885,
   "kersttocht/geluid-02.mp3": 95337,
@@ -69,10 +69,10 @@ const sizes={
   "kersttocht/geluid-32.mp3": 126946,
   "kersttocht/geluid-33.mp3": 126946,
   "kersttocht/refrein.mp3": 538688,
-  "kersttocht/tocht-3.js": 68801,
+  "kersttocht/reise-de.js": 83108,
   "manifest.webmanifest": 304,
   "mark.svg": 541,
-  "professional.html": 27440
+  "professional.html": 31661
 };
 const prefix='inclab-main-',name=prefix+version;
 const base=self.registration.scope;

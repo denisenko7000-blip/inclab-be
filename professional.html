@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="inclab-release" content="14">
+<meta name="inclab-release" content="15">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf9">
 <title>Voor professionals · Multisensorische cultuurbeleving · IncLab</title>
@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="en" href="https://inclab.be/professional.html?lang=en">
 <link rel="alternate" hreflang="fr" href="https://inclab.be/professional.html?lang=fr">
 <link rel="alternate" hreflang="ru" href="https://inclab.be/professional.html?lang=ru">
+<link rel="alternate" hreflang="de" href="https://inclab.be/professional.html?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://inclab.be/professional.html">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="inc-3.css">
@@ -55,7 +56,11 @@ h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em}
 @media(max-width:44rem){.pair{grid-template-columns:1fr}.content{font-size:1.07rem}.routes{gap:8px}.routes a{padding:.55rem .8rem}}
 @media print{.mast{background:white}.mast .wrap{padding-block:0}.content,.mast p{font-size:11pt}.routes{display:none}.content aside,.pair>div,.painting{break-inside:avoid;padding:8pt;border:1pt solid #587772}.content section,.content aside{margin-top:16pt}.content h2{font-size:16pt}.content section+section{padding-top:12pt}.content .primary{background:white;color:var(--green)}}
 </style>
-</head>
+<style>
+html:lang(de) :is(main,footer,dialog) :is(h1,h2,h3,b,strong,p,summary,button,a,label,li,blockquote){hyphens:auto;overflow-wrap:anywhere}
+html:lang(de) .topbar nav>*{hyphens:auto}
+html:lang(de) .welcome .links a{max-width:100%}
+</style></head>
 <body>
 <a class="skip" href="#main" data-tr="skip">Naar de inhoud</a>
 <header id="top"><div class="wrap">
@@ -65,6 +70,7 @@ h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em}
 <a lang="en" aria-label="English" href="?lang=en">EN</a>
 <a lang="fr" aria-label="Français" href="?lang=fr">FR</a>
 <a lang="ru" aria-label="Русский" href="?lang=ru">RU</a>
+<a lang="de" aria-label="Deutsch" href="?lang=de">DE</a>
 </div></div></header>
 <main id="main" tabindex="-1">
 <div class="mast"><div class="wrap">
@@ -109,6 +115,40 @@ h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em}
 <script>
 (()=>{
  const copy={
+ "de": {
+  "title": "Für Fachkräfte · Kultur mit allen Sinnen · IncLab",
+  "desc": "Ideen für Museen, Bibliotheken und öffentliche Räume. Plane multisensorische Führungen und Vorleserunden für Kinder und Erwachsene mit mehrfachen Behinderungen.",
+  "skip": "Zum Inhalt",
+  "home": "Zurück zu IncLab",
+  "language": "Sprache auswählen",
+  "hero": "Für Fachkräfte",
+  "lead": "Wie klingt ein Gemälde? Wie fühlt sich eine Geschichte an? Im Museum, in der Bibliothek oder draußen auf dem Marktplatz können Kinder und Erwachsene mit mehrfachen Behinderungen auf ihre eigene Weise mitmachen.",
+  "links": "Ort auswählen",
+  "mus": "Museum",
+  "lib": "Bibliothek",
+  "city": "Öffentlicher Raum",
+  "first": "Bevor du beginnst",
+  "firstbody": "Frage jede Person, wie sie „noch mal“, „Pause“ und „Stopp“ ausdrückt. Beziehe bei Bedarf eine vertraute Begleitperson ein. Sprich die Person selbst an. Biete jeweils einen Sinneseindruck an und warte. Wenn du die Reaktion nicht einordnen kannst, mach eine Pause.",
+  "museumTitle": "Ein Museumsrundgang mit allen Sinnen",
+  "museumIntro": "Wähle für den ersten Rundgang drei Werke aus, in deren Nähe es Sitzgelegenheiten gibt. Bereite für jede Station eine kurze Beschreibung, einen Gegenstand zum Erkunden und ein Geräusch vor, das die Gäste selbst starten und stoppen können. Verwende eine Nachbildung oder ein vom Museum freigegebenes Material.",
+  "stop": "Vor einem Hafenbild",
+  "say": "„Am Kai liegt ein Boot. Sein weißes Segel hängt schlaff herunter. Es weht kaum ein Lüftchen.“ Lass nach diesen Worten einen Moment der Stille.",
+  "touch": "Biete ein Stück Segeltuch an. „Möchtest du den Stoff fühlen?“ Lass der Person Zeit, sich dem Tuch im eigenen Tempo zu nähern. Auch einfach zuzuhören ist in Ordnung.",
+  "sound": "Lege den Stoff beiseite. Frage, ob die Person das Wasser hören möchte. Spiele bei Zustimmung für ein paar Sekunden leises Wellenrauschen ab. Stoppe die Aufnahme und frage, ob du sie wiederholen sollst.",
+  "libraryTitle": "Eine Vorleserunde mit Dingen zum Anfassen",
+  "libraryIntro": "Sucht gemeinsam einen Text aus, der zum Alter und zu den Interessen der Gruppe passt. Vereinbart eine wiederkehrende Geste oder ein Geräusch. Schon wer entscheidet, eine Zeile noch einmal zu hören, gestaltet die Geschichte mit.",
+  "kids": "Mit Kindern",
+  "adults": "Mit Erwachsenen",
+  "libkids": "Lies vor, wie ein Brief auf Reisen geht. Lass einen großen Umschlag rascheln, wenn die Post kommt. Halte an der nächsten Tür inne. Möchte jemand selbst rascheln oder lieber weiter zuhören?",
+  "libadults": "Lies eine Passage aus einem Reisetagebuch vor. Biete eine Landkarte aus Stoff oder eine Zugfahrkarte an. Frage, welche Stelle die Gruppe noch einmal hören möchte. Gib den Teilnehmenden Zeit, eine eigene Erinnerung zu teilen.",
+  "publicTitle": "Ein Hörspaziergang mit ruhigen Pausen",
+  "publicIntro": "Gehe vorab eine stufenlose Strecke von einem Platz zu einem ruhigen Ort ab. Suche Stellen, an denen die ganze Gruppe anhalten oder umkehren kann. Erkläre vor dem Aufbruch, wie ihr den Weg jederzeit abkürzen könnt.",
+  "citykids": "Lauscht dem Rascheln der Blätter in einem Baum. Biete dann einen weichen Stoff an, der sich im Wind bewegt. Das Kind entscheidet, ob ihr bleibt oder weitergeht.",
+  "cityadults": "Vergleicht den Rhythmus der Schritte auf dem Platz mit der Stille in einem Innenhof. Frage die Gruppe, wo der Spaziergang enden soll. Berücksichtige diese Wahl beim nächsten Ausflug.",
+  "cta": "Planen wir gemeinsam eine Aktivität?",
+  "explain": "Erzähle uns von eurem Ort, der Altersgruppe und einem Kunstwerk, Buch oder Geräusch, das ihr erkunden möchtet. Bitte schicke keine Namen oder medizinischen Angaben der Teilnehmenden.",
+  "back": "Zurück zu IncLab"
+},
  "en": {
   "title": "For professionals · Multisensory cultural activities · IncLab",
   "desc": "Practical ideas for museums, libraries and public spaces. Plan multisensory tours and shared reading for children and adults with multiple disabilities.",
@@ -212,7 +252,7 @@ h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em}
   "back": "Вернуться в IncLab"
  }
 };
- const q=s=>document.querySelector(s), langs=['nl','en','fr','ru'];
+ const q=s=>document.querySelector(s), langs=['nl','en','fr','ru','de'];
  let code=new URLSearchParams(location.search).get('lang');
  try{
   if(!code)code=JSON.parse(localStorage.getItem('inclab.lang'));
@@ -223,7 +263,7 @@ h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.04em}
  try{localStorage.setItem('inclab.lang',JSON.stringify(code))}catch{}
  const chosen=copy[code];
  if(chosen){
-  document.documentElement.lang={en:'en-GB',fr:'fr-BE',ru:'ru'}[code];
+  document.documentElement.lang={en:'en-GB',fr:'fr-BE',ru:'ru',de:'de-DE'}[code];
   document.title=chosen.title;
   q('meta[name=description]').content=chosen.desc;
   q('link[rel=canonical]').href='https://inclab.be/professional.html?lang='+code;
