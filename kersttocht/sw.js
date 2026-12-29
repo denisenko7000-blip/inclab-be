@@ -1,5 +1,5 @@
-const version="e54f49a2bc7bd9c4";
-const release=13;
+const version="9d5828b4d1b04fb3";
+const release=14;
 const sizes={
   "Bronnen.txt": 3666,
   "Draaiboek-en.pdf": 64546,
@@ -47,7 +47,7 @@ const sizes={
   "geluid-31.mp3": 126946,
   "geluid-32.mp3": 126946,
   "geluid-33.mp3": 126946,
-  "index.html": 15471,
+  "index.html": 16324,
   "kerst-180.png": 10197,
   "kerst-192.png": 10948,
   "kerst-512.png": 30508,
@@ -58,7 +58,11 @@ const sizes={
   "refrein.mp3": 538688,
   "stijl-3.css": 19240,
   "tocht-3.js": 68801,
-  "winter.svg": 6043
+  "winter.svg": 6043,
+  "reise-de.js": 83108,
+  "player-de.js": 29170,
+  "Draaiboek-de.pdf": 84931,
+  "Haltekaarten-de.pdf": 80028
 };
 const prefix='ph1-kersttocht-',name=prefix+version;
 const base=self.registration.scope;

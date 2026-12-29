@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="inclab-release" content="13">
+<meta name="inclab-release" content="14">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#104739">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,8 +13,8 @@
 <link rel="icon" href="kerst-192.png">
 <link rel="apple-touch-icon" href="kerst-180.png">
 <link rel="stylesheet" href="stijl-3.css">
-<script defer src="tocht-3.js"></script>
-<script defer src="app-13.js"></script>
+<script defer src="reise-de.js"></script>
+<script defer src="player-de.js"></script>
 <style>
 button.teacherButton{display:inline-flex;align-items:center;justify-content:center;gap:.52rem;border:1px solid #80ac9f;color:var(--green);background:#e5f4ed;padding:.7rem 1rem;border-radius:26px;min-height:46px;font-weight:700;line-height:1.28;font-size:1rem;overflow-wrap:anywhere;max-width:100%}
 button.teacherButton:hover{background:#d4ede1}
@@ -55,7 +55,7 @@ body:has(#teacherCard[open]){overflow:hidden}
 .reader .passage h1{font-size:clamp(1.48rem,2.4vw,2.05rem);line-height:1.36;letter-spacing:-.02em;text-wrap:pretty}
 @media(max-width:600px){.reader .passage h1{font-size:clamp(1.22rem,5.2vw,1.58rem)}}
 </style>
-</head>
+<style>html:lang(de) button,html:lang(de) h1,html:lang(de) h2,html:lang(de) .tick{overflow-wrap:anywhere;hyphens:auto}html:lang(de) .chorus{min-width:0}</style></head>
 <body>
 <a href="#inhoud" class="skip">Ga naar de inhoud</a>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -80,7 +80,7 @@ body:has(#teacherCard[open]){overflow:hidden}
 <header>
  <div class="wrap header">
   <div class="brand"><a id="library-home" href="../#feestdagen">IncLab</a><img src="kerst-192.png" width="46" height="46" alt=""><h1>Samen op kersttocht</h1></div>
-  <label class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Taal"><option lang="nl" value="nl">Nederlands</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="ru" value="ru">Русский</option></select></label>
+  <label class="locale"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Taal"><option lang="nl" value="nl">Nederlands</option><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="ru" value="ru">Русский</option><option lang="de" value="de">Deutsch</option></select></label>
   <nav id="tabs" aria-label="Onderdelen"></nav>
  </div>
 </header>
@@ -124,6 +124,7 @@ body:has(#teacherCard[open]){overflow:hidden}
 <script>
 (()=>{
 const copy={
+de:['Cookies und Datenschutz','IncLab verwendet keine Werbe- oder Analyse-Cookies. Dein Browser speichert Sprache, Einstellungen und Dateien für die Offline-Nutzung.','Verstanden','Mehr erfahren','Weniger anzeigen','Einstellungen, Favoriten, Häkchen und das Schließen dieses Hinweises werden lokal gespeichert. Andere Personen im selben Browserprofil können diese Angaben sehen. Lösche die Websitedaten, um sie und die Offline-Dateien zu entfernen.','Der Hostinganbieter kann technische Cookies einsetzen und Anfragen mit deiner IP-Adresse protokollieren. HTTPS verschlüsselt die Übertragung.','Ohne Registrierung oder Werbetracking.'],
 nl:['Cookies en privacy','IncLab gebruikt geen advertentie- of analysecookies. Je browser onthoudt je taal en keuzes en bewaart bestanden voor offline gebruik.','Begrepen','Meer informatie','Minder informatie','Je instellingen, favorieten, aangevinkte materialen en het sluiten van deze melding worden lokaal opgeslagen. Anderen met hetzelfde browserprofiel kunnen je keuzes zien. Wis de sitegegevens in je browser om deze gegevens en de offline bestanden te verwijderen.','De webhost kan technische cookies gebruiken en verzoeken met je IP-adres registreren. HTTPS versleutelt het verkeer tussen je browser en de website.','Zonder registratie of advertentietrackers.'],
 ru:['Cookies и конфиденциальность','IncLab не использует рекламные и аналитические cookies. Браузер запоминает язык и ваши настройки и сохраняет файлы для работы без интернета.','Понятно','Подробнее','Свернуть','Браузер хранит на устройстве настройки, избранное, отметки в списках материалов и отметку о закрытии этого уведомления. Ваш выбор виден другим пользователям того же профиля браузера. Чтобы удалить настройки и офлайн-файлы, очистите данные сайта в браузере.','Хостинг может использовать технические cookies и записывать запросы с IP-адресом. HTTPS шифрует данные при передаче между браузером и сайтом.','Без регистрации и рекламных трекеров.'],
 en:['Cookies and privacy','IncLab uses no advertising or analytics cookies. Your browser remembers your language and preferences and saves files for offline use.','Got it','Learn more','Show less','Settings, favourites, material checklists and the dismissal of this notice are stored on this device. Others using the same browser profile can see your choices. Clear site data in your browser to remove these details and offline files.','The host may use technical cookies and log requests with your IP address. HTTPS encrypts data in transit between your browser and the site.','No sign-up or advertising trackers.'],
