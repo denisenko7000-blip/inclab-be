@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="inclab-release" content="16">
+<meta name="inclab-release" content="17">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf9">
 <title>Voor professionals · Multisensorische cultuurbeleving · IncLab</title>
@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="fr" href="https://inclab.be/professional.html?lang=fr">
 <link rel="alternate" hreflang="ru" href="https://inclab.be/professional.html?lang=ru">
 <link rel="alternate" hreflang="de" href="https://inclab.be/professional.html?lang=de">
+<link rel="alternate" hreflang="it" href="https://inclab.be/professional.html?lang=it">
 <link rel="alternate" hreflang="x-default" href="https://inclab.be/professional.html">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="inc-3.css">
@@ -71,6 +72,7 @@ html:lang(de) .welcome .links a{max-width:100%}
 <a lang="fr" aria-label="Français" href="?lang=fr">FR</a>
 <a lang="ru" aria-label="Русский" href="?lang=ru">RU</a>
 <a lang="de" aria-label="Deutsch" href="?lang=de">DE</a>
+<a lang="it" aria-label="Italiano" href="?lang=it">IT</a>
 </div></div></header>
 <main id="main" tabindex="-1">
 <div class="mast"><div class="wrap">
@@ -115,6 +117,7 @@ html:lang(de) .welcome .links a{max-width:100%}
 <script>
 (()=>{
  const copy={
+ "it":{"title":"Per i professionisti · Cultura multisensoriale · IncLab","desc":"Idee per musei, biblioteche e spazi pubblici. Visite e letture multisensoriali per bambini e adulti con disabilità multiple.","skip":"Vai al contenuto","home":"Torna a IncLab","language":"Scegli la lingua","hero":"Per i professionisti","lead":"Che suono ha un quadro? Che sensazione dà una storia al tatto? Al museo, in biblioteca o in piazza, bambini e adulti con disabilità multiple possono partecipare a modo loro.","links":"Scegli un luogo","mus":"Museo","lib":"Biblioteca","city":"Spazio pubblico","first":"Prima di iniziare","firstbody":"Chiedi a ogni persona come comunica «ancora», «pausa» e «basta». Se serve, coinvolgi chi la conosce bene. Rivolgiti direttamente alla persona. Offri uno stimolo alla volta e aspetta. Se hai dubbi, fai una pausa.","museumTitle":"Una guida multisensoriale al museo","museumIntro":"Per il primo percorso scegli tre opere con posti a sedere vicini. Prepara una breve descrizione, un oggetto da esplorare e un suono che i visitatori possano avviare e fermare. Usa una replica o un materiale approvato dal museo.","stop":"Davanti a un dipinto del porto","say":"«Una barca è ormeggiata al molo. La vela bianca è allentata. C’è appena un filo di vento.» Lascia un momento di silenzio.","touch":"Offri un pezzo di tela da vela. «Ti va di sentirla?» Lascia che la persona si avvicini con calma. Anche il solo ascolto è una scelta.","sound":"Riponi la tela. Chiedi se la persona vuole ascoltare il mare. Se accetta, riproduci per pochi secondi le onde a basso volume. Fermati e chiedi se vuole ripetere.","libraryTitle":"Un gruppo di lettura con oggetti da esplorare","libraryIntro":"Scegliete un testo adatto all’età e agli interessi del gruppo. Concordate un gesto o un suono ricorrente. Anche decidere di ripetere una frase permette di guidare la storia.","kids":"Con i bambini","adults":"Con gli adulti","libkids":"Leggi il viaggio di una lettera. Fai frusciare una busta grande quando arriva la posta. Fermati alla porta successiva. Qualcuno vuole fare il rumore o preferisce ascoltare?","libadults":"Leggi un brano di un diario di viaggio. Offri una mappa di stoffa o un biglietto ferroviario. Chiedi quale passaggio riascoltare. Lascia spazio per un ricordo personale.","publicTitle":"Una passeggiata sonora con soste tranquille","publicIntro":"Controlla prima un itinerario senza gradini dalla piazza a un luogo tranquillo. Cerca spazi dove tutto il gruppo possa fermarsi o tornare indietro. Spiega come accorciare la passeggiata in qualsiasi momento.","citykids":"Ascoltate le foglie di un albero. Poi offri un tessuto morbido che si muove al vento. Il bambino sceglie se restare o proseguire.","cityadults":"Confrontate il ritmo dei passi in piazza con il silenzio di un cortile. Chiedi al gruppo dove concludere. Tieni conto della scelta per la prossima uscita.","cta":"Progettiamo insieme un’attività?","explain":"Raccontaci del luogo, della fascia d’età e di un’opera, un libro o un suono che vorresti esplorare. Ometti nomi e informazioni sanitarie dei partecipanti.","back":"Torna a IncLab"},
  "de": {
   "title": "Für Fachkräfte · Kultur mit allen Sinnen · IncLab",
   "desc": "Ideen für Museen, Bibliotheken und öffentliche Räume. Plane multisensorische Führungen und Vorleserunden für Kinder und Erwachsene mit mehrfachen Behinderungen.",
@@ -252,7 +255,7 @@ html:lang(de) .welcome .links a{max-width:100%}
   "back": "Вернуться в IncLab"
  }
 };
- const q=s=>document.querySelector(s), langs=['nl','en','fr','ru','de'];
+ const q=s=>document.querySelector(s), langs=['nl','en','fr','ru','de','it'];
  let code=new URLSearchParams(location.search).get('lang');
  try{
   if(!code)code=JSON.parse(localStorage.getItem('inclab.lang'));
@@ -263,7 +266,7 @@ html:lang(de) .welcome .links a{max-width:100%}
  try{localStorage.setItem('inclab.lang',JSON.stringify(code))}catch{}
  const chosen=copy[code];
  if(chosen){
-  document.documentElement.lang={en:'en-GB',fr:'fr-BE',ru:'ru',de:'de-DE'}[code];
+  document.documentElement.lang={en:'en-GB',fr:'fr-BE',ru:'ru',de:'de-DE',it:'it-IT'}[code];
   document.title=chosen.title;
   q('meta[name=description]').content=chosen.desc;
   q('link[rel=canonical]').href='https://inclab.be/professional.html?lang='+code;
