@@ -1,13 +1,17 @@
-const version="9d5828b4d1b04fb3";
-const release=14;
+const version="49945eeaa6e2da35";
+const release=17;
 const sizes={
   "Bronnen.txt": 3666,
+  "Draaiboek-de.pdf": 84931,
   "Draaiboek-en.pdf": 64546,
   "Draaiboek-fr.pdf": 67129,
+  "Draaiboek-it.pdf": 58630,
   "Draaiboek-ru.pdf": 77283,
   "Draaiboek.pdf": 84839,
+  "Haltekaarten-de.pdf": 80028,
   "Haltekaarten-en.pdf": 59497,
   "Haltekaarten-fr.pdf": 61510,
+  "Haltekaarten-it.pdf": 54788,
   "Haltekaarten-ru.pdf": 70073,
   "Haltekaarten.pdf": 81328,
   "OFL-fraunces.txt": 4391,
@@ -47,7 +51,7 @@ const sizes={
   "geluid-31.mp3": 126946,
   "geluid-32.mp3": 126946,
   "geluid-33.mp3": 126946,
-  "index.html": 16324,
+  "index.html": 16976,
   "kerst-180.png": 10197,
   "kerst-192.png": 10948,
   "kerst-512.png": 30508,
@@ -55,14 +59,12 @@ const sizes={
   "manifest.json": 583,
   "nunito4.woff2": 16492,
   "nunito7.woff2": 16416,
+  "player-17.js": 30168,
   "refrein.mp3": 538688,
   "stijl-3.css": 19240,
   "tocht-3.js": 68801,
-  "winter.svg": 6043,
-  "reise-de.js": 83108,
-  "player-de.js": 29170,
-  "Draaiboek-de.pdf": 84931,
-  "Haltekaarten-de.pdf": 80028
+  "viaggio-17.js": 95724,
+  "winter.svg": 6043
 };
 const prefix='ph1-kersttocht-',name=prefix+version;
 const base=self.registration.scope;
